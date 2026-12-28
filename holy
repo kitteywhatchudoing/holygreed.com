@@ -1,12 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Holy Greed</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envy ♡ HOLY GREED</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #fff0f7;
+  color: #d96b9a;
+  font-family: 'Trebuchet MS', sans-serif;
+  text-align: center;
+}
+.card {
+  background: white;
+  border: 3px solid #ffb7d5;
+  border-radius: 25px;
+  padding: 45px;
+  margin: 20px;
+  box-shadow: 0 8px 25px #e9a8c470;
+}
+img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #ffd6e7;
+}
+a { color: #d96b9a; }
+</style>
 </head>
 <body>
-  <h1>HOLY GREED</h1>
-  <p>Welcome to the official Holy Greed website.</p>
+<div class="card">
+  <img src="envy.jpg" alt="Envy">
+  <h1>୨୧ Envy ୨୧</h1>
+  <p>welcome to my little world ♡</p>
+  <p>✧ about me coming soon ✧</p>
+  <a href="index.html">♡ back home ♡</a>
+</div>
 </body>
 </html>
