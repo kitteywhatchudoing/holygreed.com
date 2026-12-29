@@ -374,6 +374,9 @@ section:is(#pop,#shoot,#blocks) .vbody{gap:.5rem}
 :focus-visible{outline:2px dashed #ff7fbf;outline-offset:3px}
 </style>
 <style>#enter .snd{display:block;margin-top:14px}#songs small{display:none}#songs li{margin-right:40px}.ipod #msg3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:.72rem}</style>
+<style>:where(button:has(>.hx)){position:relative}</style>
+<style>#enter{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;height:100vh;height:100lvh;padding:0 16px;text-align:center;box-sizing:border-box;-webkit-tap-highlight-color:transparent}#enter .snd{margin:0}</style>
+<style>html{background-color:#ffd9e6;overscroll-behavior-y:none}body{overscroll-behavior-y:none}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -635,9 +638,9 @@ document.querySelectorAll('section').forEach(s=>page.observe(s));
 const gate=document.getElementById('gate'),fill=gate.querySelector('i');
 addEventListener('scroll',()=>{const r=gate.getBoundingClientRect();fill.style.width=Math.min(100,Math.max(0,-r.top/(r.height-innerHeight)*100))+'%'},{passive:true});
 </script>
-<button id="enter">♡ tap to enter ♡<small class="snd">sound on ♪</small></button>
+<div id="enter" role="button" tabindex="0"><span>♡ tap to enter ♡</span><small class="snd">sound on ♪</small></div>
 <script>
-document.getElementById('enter').onclick=e=>e.currentTarget.remove();
+document.getElementById('enter').onclick=e=>e.currentTarget.remove();document.getElementById('enter').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.currentTarget.click()}};
 const mz=document.getElementById('mz'),c=mz.getContext('2d'),N=11,S=30,D=[[0,-1],[1,0],[0,1],[-1,0]];let w,px,py,trail=[],moves=0,t0=0,keys=[];
 function make(){w=[...Array(N*N)].map(()=>[1,1,1,1]);const v=new Set([0]),st=[0];while(st.length){const k=st.at(-1),x=k%N,y=k/N|0;const o=D.map(([a,b],d)=>[x+a,y+b,d]).filter(([a,b])=>a>=0&&b>=0&&a<N&&b<N&&!v.has(b*N+a));if(!o.length){st.pop();continue}const[a,b,d]=o[Math.random()*o.length|0];w[k][d]=0;w[b*N+a][(d+2)%4]=0;v.add(b*N+a);st.push(b*N+a)}px=py=0;trail=['0,0'];keys=[];while(keys.length<3){const k=1+(Math.random()*(N*N-2)|0);if(!keys.includes(k))keys.push(k)}moves=0;t0=0;document.getElementById('msg').textContent='> swipe, tap arrows or use arrow keys';draw()}
 function draw(){c.clearRect(0,0,330,330);c.strokeStyle='#39ff6a';c.lineWidth=2;w.forEach((s,k)=>{const x=k%N*S,y=(k/N|0)*S,L=[[x,y,x+S,y],[x+S,y,x+S,y+S],[x,y+S,x+S,y+S],[x,y,x,y+S]];s.forEach((on,d)=>{if(on){c.beginPath();c.moveTo(L[d][0],L[d][1]);c.lineTo(L[d][2],L[d][3]);c.stroke()}})});c.fillStyle='#00e5ff44';trail.forEach(k=>{const[a,b]=k.split(',');c.fillRect(a*S+9,b*S+9,12,12)});c.fillStyle='#ffe14a';keys.forEach(k=>{const x=k%N*S+15,y=(k/N|0)*S+15;c.beginPath();c.moveTo(x,y-8);c.lineTo(x+6,y);c.lineTo(x,y+8);c.lineTo(x-6,y);c.fill()});c.fillStyle=keys.length?'#555':'#ff2b4a';c.fillRect((N-1)*S+7,(N-1)*S+7,16,16);c.fillStyle='#00e5ff';c.beginPath();c.arc(px*S+15,py*S+15,8,0,7);c.fill()}
@@ -1042,6 +1045,15 @@ let last=0;cv.addEventListener('pointermove',e=>{if(!finger)return;finger={x:e.c
 ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>finger=null));
 cv.addEventListener('pointerdown',e=>{finger={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);const n=near(e.clientX,e.clientY);if(n){poke(n,e.clientX,e.clientY);return}burst(e.clientX,e.clientY,[175,320,55,265,130][Math.random()*5|0]);ping([72,74,76,79,81,84][Math.random()*6|0],1.4,.09);buzz(18)});
 $('gclose').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key=='Escape'&&run)close()});addEventListener('resize',()=>{if(run)size()})})();
+</script>
+<script>
+(()=>{const C={home:'#ffd9e6',more:'#ffd9e6',love:'#ffd9e6',opsec:'#000000',maze:'#000000',gate:'#04264a',aero:'#0a84d6',pop:'#0a84d6',shoot:'#0a84d6',blocks:'#0a84d6',archive:'#1d0b2e',pdx:'#1d0b2e',mix:'#1d0b2e',gaze:'#1b1922',finale:'#1d0b2e',deep:'#010a10'};
+let m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}
+const els=Object.keys(C).map(i=>document.getElementById(i)).filter(Boolean);let last='',wait=false;
+const paint=()=>{wait=false;const mid=innerHeight/2,el=els.find(e=>{const r=e.getBoundingClientRect();return r.top<=mid&&r.bottom>mid});let c=el?C[el.id]:last||C.home;
+if(scrollY<innerHeight*.5)c=C.home;if(scrollY+innerHeight>document.documentElement.scrollHeight-innerHeight*.5)c=C.deep;
+if(c!==last){last=c;document.documentElement.style.backgroundColor=c;document.body.style.backgroundColor=c;m.content=c}};
+addEventListener('scroll',()=>{if(!wait){wait=true;requestAnimationFrame(paint)}},{passive:true});addEventListener('resize',paint);paint()})();
 </script>
 </body>
 </html>
