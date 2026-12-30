@@ -514,6 +514,20 @@ section>a{display:inline-flex;align-items:center;justify-content:center;padding-
 #wlist{list-style:none;margin:6px 0 0;padding:0}#wlist li{display:flex;justify-content:space-between;gap:8px;padding:2px 10px;border-radius:8px;text-align:left}#wlist li.me{background:#ffe3ee;font-weight:700}#wlist span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #wsay{margin:4px 0 0!important;font-size:.8rem;opacity:.75}
 </style>
+<style>
+#live{width:min(100%,420px);display:flex;flex-direction:column;gap:8px;text-align:center;color:#f3eaff}
+.lh{font-size:1.1rem;color:#ff9be8}.lh i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7dffb0;margin-right:7px;box-shadow:0 0 8px #7dffb0;animation:blink 1.4s ease-in-out infinite alternate}@keyframes blink{to{opacity:.25}}
+.lrow{display:flex;gap:6px}#lname{flex:1;min-width:0;font-family:inherit;color:#fff;background:#ffffff14;border:1px solid #c9a0ff;border-radius:99px;padding:8px 14px}
+#lpost{font:inherit;color:#1d0b2e;background:#c9a0ff;border:0;border-radius:99px;min-height:44px;padding:4px 16px;cursor:pointer}
+#lsay{margin:0;font-size:.8rem;opacity:.8}
+#feed{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;overscroll-behavior-x:contain}#feed:empty{display:none}
+.fc{flex:0 0 190px;scroll-snap-align:center;background:#ffffff0f;border:1px solid #c9a0ff88;border-radius:18px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.fc:only-child{margin:0 auto}.fc.me{border-color:#ff9be8;background:#ff9be818}
+.fc svg{width:120px;height:162px}.fc b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc .avg{font-size:.85rem;color:#ffe27a}
+.fc .stars{display:flex}.fc .stars button{width:34px;height:40px;padding:0;border:0;background:none;color:#ffffff55;font-size:1.5rem;cursor:pointer}.fc .stars button.on{color:#ffe27a}
+.fc .try{font:inherit;font-size:.75rem;color:#e9dcff;background:#ffffff1a;border:0;border-radius:99px;min-height:32px;padding:2px 12px;cursor:pointer}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -649,6 +663,12 @@ section>a{display:inline-flex;align-items:center;justify-content:center;padding-
   <p class="blurb">tap 🔒 to keep a piece while you shuffle</p>
   <button type="button" class="pdbtn" id="savefit">♡ save this fit</button>
   <div id="looks"></div>
+  <div id="live">
+    <b class="lh"><i></i>live fit ratings</b>
+    <div class="lrow"><input id="lname" maxlength="14" placeholder="your name" aria-label="your name" autocomplete="off"><button type="button" id="lpost">post my fit</button></div>
+    <p id="lsay" aria-live="polite">build a fit, then post it for people to rate</p>
+    <div id="feed"></div>
+  </div>
   <a href="#pdx">predayed ↓</a>
 </section>
 
@@ -1078,7 +1098,10 @@ $('savefit').onclick=()=>{looks=[K.map(k=>cur[k]),...looks].slice(0,5);keep();sh
 const mini=document.createElement('button');mini.type='button';mini.id='mini';mini.setAttribute('aria-label','back to the figure');mini.innerHTML='<svg viewBox="0 0 200 270" aria-hidden="true"></svg>';document.body.append(mini);
 mini.onclick=()=>$('fit').scrollIntoView({block:'center'});
 const see=()=>{const f=$('fit').getBoundingClientRect(),s=box.getBoundingClientRect(),h=innerHeight;mini.classList.toggle('show',f.top+f.height*.55<0&&s.bottom>h*.3&&s.top<h*.8)};
-addEventListener('scroll',see,{passive:true});shelf();shuffle();see()})();
+addEventListener('scroll',see,{passive:true});window.fitAPI={get:()=>K.map(k=>cur[k]),wear,
+valid:a=>Array.isArray(a)&&a.length==K.length&&K.every((k,i)=>String(D[k]).replace(/\*/g,'').split(/[|,]/).includes(a[i])),
+svg:a=>art.figure(Object.fromEntries(K.map((k,i)=>[k,a[i]]))).replace(/<defs>.*?<\/defs>/,'')};
+shelf();shuffle();see()})();
 </script>
 <script>
 (()=>{const $=i=>document.getElementById(i),buzz2=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
@@ -1467,7 +1490,7 @@ tally();
 <script>
 (()=>{
 // worldwide mwa board. paste the Firebase Realtime Database address between the quotes to switch it on
-const BOARD='https://holygreed-6da75-default-rtdb.europe-west1.firebasedatabase.app/';
+const BOARD='https://holygreed-6da75-default-rtdb.europe-west1.firebasedatabase.app/';window.BOARD=BOARD;
 const $=i=>document.getElementById(i),panel=$('world'),name=$('wname'),list=$('wlist'),say=$('wsay');
 let me='',mine='',n=0,timer;
 try{mine=localStorage.getItem('wname')||'';me=localStorage.getItem('wid')||'';n=+localStorage.getItem('mwas')||0}catch(e){}
@@ -1485,6 +1508,40 @@ $('wbtn').onclick=()=>{panel.hidden=!panel.hidden;$('wbtn').setAttribute('aria-e
 const join=()=>{const v=name.value.replace(/\s+/g,' ').trim().slice(0,14);if(!v){name.focus();return}mine=v;try{localStorage.setItem('wname',v)}catch(e){}name.blur();if(!BOARD){say.textContent='name saved. the board isn’t switched on yet';return}if(!n){say.textContent='now press the mwa';return}sync()};
 $('wjoin').onclick=join;name.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')join()};
 document.addEventListener('mwa',e=>{n=e.detail;clearTimeout(timer);timer=setTimeout(()=>{if(mine){if(panel.hidden)send().catch(()=>{});else sync()}},1200)});
+})();
+</script>
+<script>
+(()=>{
+// live fit ratings, shared through the same database as the mwa board
+const $=i=>document.getElementById(i),feed=$('feed'),say=$('lsay'),name=$('lname'),base=(window.BOARD||'').replace(/\/$/,'');
+let me='',es,timer,last={};const cards=new Map();
+try{me=localStorage.getItem('wid')||'';name.value=localStorage.getItem('wname')||''}catch(e){}
+if(!me){me='p'+Math.random().toString(36).slice(2,12);try{localStorage.setItem('wid',me)}catch(e){}}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}},note=n=>{try{fx(n,'sine',70,.09)}catch(e){}};
+const put=(path,v)=>fetch(base+'/fits'+path+'.json',{method:'PUT',body:JSON.stringify(v)}).then(r=>{if(!r.ok)throw r.status});
+const off=()=>say.textContent='ratings aren’t switched on yet';
+function card(id,f){const el=document.createElement('div');el.className='fc'+(id==me?' me':'');el.dataset.t=f.t;
+el.innerHTML='<svg viewBox="0 0 200 270" role="img"></svg><b></b><span class="avg"></span><div class="stars"></div><button type="button" class="try">try it on</button>';
+el.querySelector('svg').innerHTML=fitAPI.svg(f.items);el.querySelector('svg').setAttribute('aria-label',f.items.join(', '));el.querySelector('b').textContent=String(f.name).slice(0,14)+(id==me?' (you)':'');
+el.querySelector('.try').onclick=()=>{fitAPI.wear(f.items);$('fit').scrollIntoView({block:'center',behavior:'smooth'})};
+if(id!=me)for(let n=1;n<=5;n++){const b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('aria-label','rate '+n+' out of 5');
+b.onclick=()=>{paint(el,n);note([72+n*2]);buzz(n==5?[15,40,30]:14);put('/'+id+'/v/'+me,n).then(load,()=>say.textContent='couldn’t save your rating')};el.querySelector('.stars').append(b)}
+return el}
+const paint=(el,n)=>el.querySelectorAll('.stars button').forEach((b,i)=>b.classList.toggle('on',i<n));
+function show(data){const all=Object.entries(data||{}).filter(([,f])=>f&&f.name&&fitAPI.valid(f.items)).sort((a,b)=>b[1].t-a[1].t).slice(0,12);
+for(const[id,el]of cards)if(!all.some(([i,f])=>i==id&&el.dataset.t==f.t)){el.remove();cards.delete(id)}
+all.forEach(([id,f],i)=>{let el=cards.get(id);if(!el){el=card(id,f);cards.set(id,el)}if(feed.children[i]!==el)feed.insertBefore(el,feed.children[i]||null);
+const v=Object.values(f.v||{}),avg=v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'';el.querySelector('.avg').textContent=v.length?`★ ${avg} from ${v.length}`:'no ratings yet';paint(el,(f.v||{})[me]||0);
+if(id==me&&last[id]!=null&&v.length>last[id]){note([84,91]);buzz([10,30,10]);say.textContent='someone just rated your fit ♡'}last[id]=v.length});
+if(!all.length)say.textContent='no fits yet, post the first one'}
+async function load(){if(!base)return off();try{const r=await fetch(base+'/fits.json');if(r.status==401)return off();if(!r.ok)throw 0;show(await r.json())}catch(e){say.textContent='couldn’t reach the ratings, try again in a bit'}}
+// only listen while the outfitter is on screen
+const soon=()=>{clearTimeout(timer);timer=setTimeout(load,250)};
+new IntersectionObserver(([e])=>{if(e.isIntersecting&&!es&&base){load();es=new EventSource(base+'/fits.json');es.addEventListener('put',soon);es.addEventListener('patch',soon)}else if(!e.isIntersecting&&es){es.close();es=null}}).observe($('archive'));
+name.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')$('lpost').click()};
+$('lpost').onclick=()=>{const v=name.value.replace(/\s+/g,' ').trim().slice(0,14);if(!v){say.textContent='type a name first';name.focus();return}name.blur();try{localStorage.setItem('wname',v)}catch(e){}
+if(!base)return off();put('/'+me,{name:v,items:fitAPI.get(),t:Date.now()}).then(()=>{say.textContent='your fit is up ♡ posting again replaces it';note([72,76,79,84]);buzz([20,40,20]);load().then(()=>feed.scrollTo({left:0,behavior:'smooth'}))},c=>c==401?off():say.textContent='couldn’t post, try again')};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&es)load()});
 })();
 </script>
 </body>
