@@ -506,6 +506,14 @@ section>a{display:inline-flex;align-items:center;justify-content:center;padding-
 .waves button{min-height:46px;min-width:46px;font:700 1.1rem 'Gaegu',cursive;color:#8a3b5c;background:#fff;border:2px solid #e8759f;border-radius:99px;cursor:pointer}
 .waves .haii{color:#fff;background:#e8759f;padding:4px 20px}
 </style>
+<style>
+#wbtn{display:block;margin:10px auto 0;font:700 .9rem 'Gaegu',cursive;color:#8a3b5c;background:#eee8ff;border:2px solid #9b86d6;border-radius:99px;min-height:40px;padding:4px 16px;cursor:pointer}
+#world{max-width:230px;margin:8px auto 0;font-size:.85rem;text-align:center}#world[hidden]{display:none}
+.wrow{display:flex;gap:6px}#wname{flex:1;min-width:0;font-family:inherit;color:#8a3b5c;border:2px solid #f3a0bd;border-radius:99px;padding:6px 12px}
+#wjoin{font:700 .9rem 'Gaegu',cursive;color:#fff;background:#e8759f;border:0;border-radius:99px;min-width:56px;min-height:40px;cursor:pointer}
+#wlist{list-style:none;margin:6px 0 0;padding:0}#wlist li{display:flex;justify-content:space-between;gap:8px;padding:2px 10px;border-radius:8px;text-align:left}#wlist li.me{background:#ffe3ee;font-weight:700}#wlist span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wsay{margin:4px 0 0!important;font-size:.8rem;opacity:.75}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -573,6 +581,8 @@ section>a{display:inline-flex;align-items:center;justify-content:center;padding-
     <p>my favourite niche little looser</p>
     <p>im so happy we are both vampire catboys, bc that means you are stuck with me. i wanna be with you forever and ever and ever and ever, and i cant wait for you to be here with me so we can live foreverss</p>
     <p class="sign"><span class="kissbox"><button type="button" id="mwa"><span>MWA</span><svg viewBox="0 0 24 24"><path d="M12 21C3 14 2 9 4 6c2-3 6-3 8 1 2-4 6-4 8-1 2 3 1 8-8 15z"/></svg></button><b id="tally" aria-hidden="true"></b></span><br>love, envy<small id="kisses" aria-live="polite">tap the mwa</small></p>
+    <button type="button" id="wbtn" aria-expanded="false">🏆 world mwas</button>
+    <div id="world" hidden><div class="wrow"><input id="wname" maxlength="14" placeholder="your name" aria-label="your name on the leaderboard" autocomplete="off"><button type="button" id="wjoin">join</button></div><ol id="wlist"></ol><p id="wsay" aria-live="polite"></p></div>
     <button type="button" id="fold">fold it back up</button>
   </article>
   <div class="trim">୨♡୧ ✧ ୨♡୧</div>
@@ -1414,15 +1424,17 @@ for(let i=0;i<n;i++){if(i%180==0)amp=Math.random()<.35?.4+Math.random()*.6:Math.
 const s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();s.buffer=buf;f.type='bandpass';f.frequency.setValueAtTime(2200,ac.currentTime);f.frequency.linearRampToValueAtTime(4800,ac.currentTime+len);f.Q.value=.6;v.gain.value=.5;s.connect(f).connect(v).connect(ac.destination);s.start()}catch(e){}}
 function smooch(k){try{if(!on||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),v=ac.createGain();o.frequency.setValueAtTime(350,t);o.frequency.exponentialRampToValueAtTime(1500+k*40,t+.13);v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(.2,t+.11);v.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.2);
 [84,91].forEach((m,i)=>{const q=ac.createOscillator(),g=ac.createGain(),at=t+.18+i*.09;q.frequency.value=440*2**((m-69+k%5)/12);g.gain.setValueAtTime(.1,at);g.gain.exponentialRampToValueAtTime(.001,at+.5);q.connect(g).connect(ac.destination);q.start(at);q.stop(at+.55)})}catch(e){}}
-let busy=false,k=0;
+let busy=false,k=0;try{k=+localStorage.getItem('mwas')||0}catch(e){}
 env.onclick=()=>{if(busy)return;busy=true;env.classList.add('go');paper(.12);buzz(18);
 setTimeout(()=>{paper(.45);buzz(10)},200);setTimeout(()=>{paper(.6);buzz([8,50,8])},720);setTimeout(()=>env.classList.add('gone'),1500);
 setTimeout(()=>{love.classList.add('opened');env.classList.remove('go','gone');busy=false;love.querySelector('.letter').scrollIntoView({block:'nearest',behavior:'smooth'})},1850)};
 document.getElementById('fold').onclick=()=>{paper(.5);buzz(20);love.classList.remove('opened');env.scrollIntoView({block:'center'})};
+function show(){if(!k)return;const t=document.getElementById('tally');t.textContent=k>999?'999+':k;t.classList.add('on');count.textContent=k==1?'1 kiss sent to oxyboo':k+' kisses sent to oxyboo'+(k>=20?' (ok he gets it)':'');}
+show();
 mwa.onclick=()=>{k++;mwa.classList.remove('kiss');void mwa.offsetWidth;mwa.classList.add('kiss');smooch(k);buzz([20,50,45]);
-const r=mwa.getBoundingClientRect(),t=document.getElementById('tally');t.textContent=k;t.classList.add('on');
+const r=mwa.getBoundingClientRect(),t=0;
 for(let i=0;i<7;i++){const s=document.createElement('span');s.className='smk';s.innerHTML=mwa.querySelector('svg').outerHTML;const size=14+Math.random()*16;s.style.cssText=`left:${r.left+r.width*(.2+i*.1)-size/2}px;top:${r.top}px;animation-delay:${i*55}ms;fill:${['#e65c8d','#ff8fb5','#ffb3cc'][i%3]}`;s.style.setProperty('--s',size+'px');s.style.setProperty('--x',(i-3)*24+Math.random()*16-8+'px');s.style.setProperty('--y',-90-Math.random()*90+'px');s.style.setProperty('--r',(i-3)*9+'deg');document.body.append(s);setTimeout(()=>s.remove(),2100)}
-count.textContent=k==1?'1 kiss sent to oxyboo':k+' kisses sent to oxyboo'+(k>=20?' (ok he gets it)':'')};
+show();try{localStorage.setItem('mwas',k)}catch(e){}document.dispatchEvent(new CustomEvent('mwa',{detail:k}))};
 })();
 </script>
 <script>
@@ -1450,6 +1462,29 @@ let spinning=false;document.getElementById('whom').onclick=()=>{if(spinning)retu
 const hop=()=>{plates.forEach(p=>p.classList.remove('lit'));const i=k%plates.length;plates[i].classList.add('lit');note([72+i]);buzz(8);
 if(k++<steps)setTimeout(hop,60+240*(k/steps)**3);else setTimeout(()=>{plates[i].classList.remove('lit');spinning=false;show(i)},550)};hop()};
 tally();
+})();
+</script>
+<script>
+(()=>{
+// worldwide mwa board. paste the Firebase Realtime Database address between the quotes to switch it on
+const BOARD='https://holygreed-6da75-default-rtdb.europe-west1.firebasedatabase.app/';
+const $=i=>document.getElementById(i),panel=$('world'),name=$('wname'),list=$('wlist'),say=$('wsay');
+let me='',mine='',n=0,timer;
+try{mine=localStorage.getItem('wname')||'';me=localStorage.getItem('wid')||'';n=+localStorage.getItem('mwas')||0}catch(e){}
+if(!me){me='p'+Math.random().toString(36).slice(2,12);try{localStorage.setItem('wid',me)}catch(e){}}
+name.value=mine;
+const url=p=>BOARD.replace(/\/$/,'')+'/kisses'+p+'.json';
+const send=()=>mine&&n?fetch(url('/'+me),{method:'PUT',body:JSON.stringify({name:mine,n:Math.min(n,99999)})}).then(r=>{if(!r.ok)throw 0}):Promise.resolve();
+async function load(){if(!BOARD){say.textContent='the world board isn’t switched on yet';return}
+try{const r=await fetch(url(''));if(!r.ok)throw 0;const all=Object.entries(await r.json()||{}).filter(([,v])=>v&&v.name&&v.n>0).sort((a,b)=>b[1].n-a[1].n);
+const at=all.findIndex(([id])=>id==me),rows=all.slice(0,5).map((x,i)=>[i,x]);if(at>4)rows.push([at,all[at]]);
+list.replaceChildren(...rows.map(([i,[id,v]])=>{const li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('b');s.textContent=i+1+'. '+String(v.name).slice(0,14);b.textContent=v.n;if(id==me)li.className='me';li.append(s,b);return li}));
+say.textContent=!all.length?'nobody yet, be first ♡':mine?(n?'':'now press the mwa'):'add a name to join'}catch(e){say.textContent='couldn’t reach the board, try again in a bit'}}
+const sync=()=>BOARD&&send().then(load,()=>say.textContent='couldn’t save your score');
+$('wbtn').onclick=()=>{panel.hidden=!panel.hidden;$('wbtn').setAttribute('aria-expanded',!panel.hidden);if(!panel.hidden){load().then(()=>{if(mine&&n)sync()});panel.scrollIntoView({block:'nearest',behavior:'smooth'})}};
+const join=()=>{const v=name.value.replace(/\s+/g,' ').trim().slice(0,14);if(!v){name.focus();return}mine=v;try{localStorage.setItem('wname',v)}catch(e){}name.blur();if(!BOARD){say.textContent='name saved. the board isn’t switched on yet';return}if(!n){say.textContent='now press the mwa';return}sync()};
+$('wjoin').onclick=join;name.onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')join()};
+document.addEventListener('mwa',e=>{n=e.detail;clearTimeout(timer);timer=setTimeout(()=>{if(mine){if(panel.hidden)send().catch(()=>{});else sync()}},1200)});
 })();
 </script>
 </body>
