@@ -2666,7 +2666,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let bad=0,run=false;c
 // live discord status for envy and oxytocin, through Lanyard (lanyard.rest)
 // to switch it on: put each person's discord user id below (discord settings > advanced > developer mode, then right click their profile > copy user id)
 // both of them also need to join the lanyard server once: discord.gg/lanyard
-(()=>{const IDS=Object.assign({envy:'1391865193352663050',oxytocin:''},window.LANYARD||{});
+(()=>{const IDS=Object.assign({envy:'1391865193352663050',oxytocin:'1368273375667028019'},window.LANYARD||{});
 const ST={online:'online',idle:'idle',dnd:'busy, do not disturb',offline:'offline'},cut=(t,n)=>String(t||'').replace(/\s+/g,' ').trim().slice(0,n);
 const plates={};document.querySelectorAll('.plate[onclick]').forEach(p=>{const m=/'(envy|oxytocin)'/.exec(p.getAttribute('onclick')||'');if(m){const d=document.createElement('i');d.className='pd';d.hidden=true;d.setAttribute('aria-hidden','true');p.append(d);plates[m[1]]=d}});
 const card={};document.querySelectorAll('.stat[data-who]').forEach(e=>card[e.dataset.who]=e);
