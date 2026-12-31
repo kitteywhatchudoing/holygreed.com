@@ -943,19 +943,6 @@ section>.tw{text-shadow:none!important}
 @keyframes rcwig{30%{transform:rotate(-14deg) scale(1.15)}70%{transform:rotate(12deg) scale(1.15)}}
 #toast{z-index:99}
 </style><style>
-/* special day skins */
-#dayfx{position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:8;pointer-events:none;transform:translateZ(0)}
-#dayframe{position:fixed;inset:0;z-index:7;pointer-events:none;box-shadow:inset 0 0 70px 6px var(--dc,#ff8fb8);opacity:.38}
-#daybar{position:fixed;left:50%;top:calc(38px + env(safe-area-inset-top,0px));translate:-50% 0;z-index:19;max-width:94vw;white-space:nowrap;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-radius:999px;background:#fff;border:3px dotted var(--dc,#ff8fb8);color:#8a3b5c;font:700 1rem 'Gaegu',cursive;line-height:1.1;text-align:center;box-shadow:0 4px 0 #0001;animation:daybar .5s cubic-bezier(.3,1.6,.5,1) both}
-#daybar[hidden]{display:none}#daybar.out{opacity:0;translate:-50% -20px;transition:.5s}
-#daybar button{all:unset;cursor:pointer;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:.8rem;color:#c0568a;flex:none}
-#daybar button:focus-visible{outline:2px solid #ff7fbf}
-@keyframes daybar{from{opacity:0;translate:-50% -16px}}
-.dayhi{margin:0;padding:4px 16px;border-radius:999px;background:#fff;border:2px dashed var(--dc,#ff8fb8);font:1.15rem 'Gaegu',cursive;font-weight:700;color:#8a3b5c}
-.bdb{position:absolute;left:-6px;top:-12px;font-size:1.7rem;line-height:1;font-style:normal;pointer-events:none;rotate:-14deg;filter:drop-shadow(0 2px 0 #0002);animation:bdb 2.4s ease-in-out infinite alternate}
-@keyframes bdb{to{rotate:10deg;translate:0 -3px}}
-@media(prefers-reduced-motion:reduce){#daybar,.bdb{animation:none}}
-</style><style>
 #gb{position:relative;z-index:2;width:min(340px,90vw);box-sizing:border-box;margin:14px auto 6px;padding:14px 14px 16px;background:#fffdf5;border:2px dotted #ffb347;border-radius:24px;box-shadow:0 6px 0 #ffe2b0,0 10px 18px rgba(200,140,60,.18);text-align:center;color:#7a4b2a}
 #gb[hidden]{display:none}
 #gb .gt{margin:0;font:1.25rem "Cherry Bomb One",cursive;color:#c07a2e}#gb .gs{margin:4px 0 10px;font-size:.9rem;opacity:.8}
@@ -2798,77 +2785,6 @@ let last='',run=0,lt;document.addEventListener('click',e=>{const p=e.target.clos
 // type the name
 let buf='';addEventListener('keydown',e=>{const el=e.target;if(el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)))return;if(e.key.length!=1)return;buf=(buf+e.key.toLowerCase()).slice(-9);if(buf=='holygreed')find('name')});
 }
-})();
-</script><script>
-// special days: skins for birthdays and holidays. add ?day=envy (or oxy, newyear, valentine, easter, halloween, bonfire, xmas) to the address to preview one, ?day=off to hide
-(()=>{
-const d=new Date(),M=d.getMonth()+1,D=d.getDate(),Y=d.getFullYear();
-const easter=(y=>{const a=y%19,b=Math.floor(y/100),c=y%100,q=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),gg=Math.floor((b-f+1)/3),h=(19*a+b-q-gg+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da)})(Y);
-const dd=(a,b)=>Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(b.getFullYear(),b.getMonth(),b.getDate()))/864e5);
-const S={
-newyear:{c:'#ffc94a',tt:()=>`happy new year ♡ ${M==12?Y+1:Y}`,em:['🎆','✨','🥂','🎉','⭐','🪩'],conf:['#ffd24a','#ff8fb8','#c3a2ff','#8fe4ff'],mode:'fall',ic:'🎆',party:1},
-envy:{c:'#c3a2ff',tt:()=>'happy birthday envy!! ♡',em:['🎂','🎈','🎀','🤍','✨','🧁'],conf:['#ffffff','#e0d0ff','#c3a2ff','#ffb3d1'],mode:'rise',ic:'🎂',badge:'envy',party:1},
-oxy:{c:'#ff8fb8',tt:()=>'happy birthday oxy!! ♡',em:['🎁','🎈','🩷','🎀','✨','🍰'],conf:['#ffffff','#ffd0e2','#ff8fb8','#c3a2ff'],mode:'rise',ic:'🎂',badge:'oxytocin',party:1},
-valentine:{c:'#ff6fa5',tt:()=>'happy valentines ♡',em:['💗','💌','💖','🌹','💘','💝'],conf:[],mode:'rise',ic:'💌'},
-easter:{c:'#9be0b4',tt:()=>'happy easter ♡',em:['🥚','🐰','🌷','🐣','🌸','🦋'],conf:[],mode:'fall',ic:'🐰'},
-halloween:{c:'#ff9a3c',tt:()=>'happy halloween ♡',em:['🎃','👻','🦇','🕸️','🍬','🕯️'],conf:[],mode:'fall',ic:'🎃'},
-bonfire:{c:'#ff7a45',tt:()=>'happy bonfire night ♡',em:['🎆','🔥','✨','🧨','🎇'],conf:[],mode:'rise',ic:'🎆'},
-server:{c:'#ff8fb8',tt:()=>`holygreed is ${Y-2025} year${Y-2025==1?'':'s'} old!! ♡`,em:['🎂','🎈','🎀','💖','✨','🍓'],conf:['#ffffff','#ffd0e2','#ff8fb8','#c3a2ff'],mode:'rise',ic:'🎂',party:1},
-lunar:{c:'#ff5c5c',tt:()=>'happy lunar new year ♡',em:['🏮','🧧','✨','🌸','🎆','🥟'],conf:['#ff5c5c','#ffd24a'],mode:'fall',ic:'🏮'},
-stpat:{c:'#5fd48a',tt:()=>'happy st patricks day ♡',em:['☘️','🍀','🌈','🪙','🍺'],conf:[],mode:'fall',ic:'☘️'},
-fools:{c:'#ffd24a',tt:()=>'happy april fools ♡ (the captcha was a joke too)',em:['🤡','🃏','🎈','🪄','🎭','🤪'],conf:['#ff8fb8','#8fe4ff','#ffd24a','#c3a2ff'],mode:'fall',ic:'🃏'},
-earth:{c:'#7fd6a0',tt:()=>'happy earth day ♡',em:['🌍','🌱','🌿','🦋','🌼','🐝'],conf:[],mode:'rise',ic:'🌍'},
-pancake:{c:'#ffc24b',tt:()=>'happy pancake day ♡',em:['🥞','🍓','🍋','🧈','🍯'],conf:[],mode:'fall',ic:'🥞'},
-mother:{c:'#ff9ec7',tt:()=>'happy mothers day ♡',em:['💐','🌷','🩷','🌸','🎀'],conf:[],mode:'rise',ic:'💐'},
-father:{c:'#8fc7ff',tt:()=>'happy fathers day ♡',em:['⭐','🩵','🎁','🧢','☕'],conf:[],mode:'rise',ic:'⭐'},
-midsummer:{c:'#ffd24a',tt:()=>'happy midsummer ♡ longest day of the year',em:['☀️','🌻','🌼','🍓','🦋','🌸'],conf:[],mode:'fall',ic:'☀️'},
-pride:{c:'#c3a2ff',tt:()=>'happy pride month ♡',em:['🌈','🏳️‍🌈','💖','🦄','✨','🩷'],conf:['#ff6b8b','#ffa94d','#ffe066','#69db7c','#74c0fc','#b197fc'],mode:'rise',ic:'🌈'},
-cat:{c:'#c3a2ff',tt:()=>'happy international cat day ♡ go pet nietzsche and jaydes',em:['😺','🐱','🐾','🐟','🧶','😻'],conf:[],mode:'fall',ic:'🐱'},
-f13:{c:'#8d86a8',tt:()=>'friday the 13th ♡ be careful... of black cats',em:['🖤','🐈‍⬛','🕷️','🔮','🪞','🌙'],conf:[],mode:'fall',ic:'🐈‍⬛'},
-diwali:{c:'#ffb347',tt:()=>'happy diwali ♡',em:['🪔','✨','🎆','🪷','🎇'],conf:['#ffb347','#ff8fb8','#ffe066'],mode:'rise',ic:'🪔'},
-xmas:{c:'#7fd6a0',tt:()=>M==12&&D==24?'merry christmas eve ♡':M==12&&D==25?'merry christmas ♡':'christmas time ♡',em:['❄️','🎄','⭐','🎁','⛄','🍪'],conf:[],mode:'fall',ic:'🎄'}};
-const pick=()=>{const q=new URLSearchParams(location.search).get('day');if(q)return q=='off'?null:(S[q]?q:null);
-const e=dd(d,easter),fd=new Date(Y,5,1);fd.setDate(1+((7-fd.getDay())%7)+14);
-const LNY={2026:[2,17],2027:[2,6],2028:[1,26],2029:[2,13],2030:[2,3]},DW={2026:[11,8],2027:[10,29],2028:[10,17]};
-const on=(m,dy)=>M==m&&D==dy,pair=p=>p&&on(p[0],p[1]);
-if(on(1,22))return'envy';if(on(6,10))return'oxy';if(Y>2025&&on(2,24))return'server';
-if(on(12,31)||on(1,1))return'newyear';if(on(2,14))return'valentine';if(pair(LNY[Y]))return'lunar';
-if(e==-47)return'pancake';if(e==-21)return'mother';if(e>=-2&&e<=1)return'easter';
-if(on(3,17))return'stpat';if(on(4,1))return'fools';if(on(4,22))return'earth';
-if(M==6&&D==fd.getDate())return'father';if(on(6,21))return'midsummer';if(M==6)return'pride';
-if(on(8,8))return'cat';if(d.getDay()==5&&D==13)return'f13';
-if(pair(DW[Y]))return'diwali';if(M==10&&D>=24)return'halloween';if(on(11,5))return'bonfire';if(M==12&&D>=20&&D<=26)return'xmas';return null};
-const key=pick();if(!key)return;const K=S[key],$=i=>document.getElementById(i);
-document.documentElement.dataset.day=key;document.documentElement.style.setProperty('--dc',K.c);
-document.title=`${K.ic} Holygreed ♡ ${K.em[0]}`;
-// greeting on the bot gate
-const en=$('enter'),ct=en&&en.querySelector('.ctitle');if(ct){const p=document.createElement('p');p.className='dayhi';p.textContent=K.tt();ct.after(p)}
-const fr=document.createElement('div');fr.id='dayframe';fr.setAttribute('aria-hidden','true');document.body.append(fr);
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let cv,g,P=[],W=0,H=0,dpr=1,run=false,raf=0;
-function sprite(e){const c=document.createElement('canvas'),n=Math.round(40*dpr);c.width=c.height=n;const x=c.getContext('2d');x.font=(n*.8)+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,n/2,n/2+n*.04);return c}
-function fx(){if(reduce||cv)return;cv=document.createElement('canvas');cv.id='dayfx';cv.setAttribute('aria-hidden','true');document.body.append(cv);g=cv.getContext('2d');
-const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=Math.max(innerHeight,screen.height?Math.min(screen.height,innerHeight*1.3):innerHeight);cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px'};size();addEventListener('resize',size);
-const sp=K.em.map(sprite),N=Math.round(W<500?16:26),CN=K.conf.length?(W<500?14:22):0,rise=K.mode=='rise';
-const mk=(init,conf)=>{const s=conf?rnd(5,9):rnd(20,34);return{x:rnd(0,W),y:init?rnd(0,H):(rise?H+40:-40),v:conf?rnd(40,90):rnd(26,60),sw:rnd(10,34),ph:rnd(0,6.3),f:rnd(.5,1.4),s,sp:conf?null:sp[Math.random()*sp.length|0],c:conf?K.conf[Math.random()*K.conf.length|0]:null,r:rnd(0,6.3),vr:rnd(-2,2)}};
-function rnd(a,b){return a+Math.random()*(b-a)}
-for(let i=0;i<N;i++)P.push(mk(1,0));for(let i=0;i<CN;i++)P.push(mk(1,1));
-let t0=performance.now();const lite=()=>document.documentElement.classList.contains('lite');
-const tick=t=>{raf=0;if(!run)return;const dt=Math.min((t-t0)/1000,.05);t0=t;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);const n=lite()?Math.ceil(P.length/2):P.length;
-for(let i=0;i<n;i++){const p=P[i];p.y+=(rise?-1:1)*p.v*dt;p.ph+=p.f*dt;p.r+=p.vr*dt;const x=p.x+Math.sin(p.ph)*p.sw;
-if(rise?p.y<-50:p.y>H+50){Object.assign(p,mk(0,!p.sp));continue}
-if(p.sp){g.globalAlpha=.9;g.drawImage(p.sp,x-p.s/2,p.y-p.s/2,p.s,p.s)}else{g.globalAlpha=.85;g.save();g.translate(x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);g.restore()}}
-raf=requestAnimationFrame(tick)};
-const go=()=>{if(run||document.hidden)return;run=true;t0=performance.now();raf=requestAnimationFrame(tick)};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){run=false}else go()});go()}
-// birthday badge on the nameplate
-if(K.badge)document.querySelectorAll('.plate').forEach(p=>{if((p.getAttribute('onclick')||'').includes("'"+K.badge+"'")){const b=document.createElement('i');b.className='bdb';b.setAttribute('aria-hidden','true');b.textContent=K.ic;p.append(b)}});
-// banner + first-visit party, once the bot gate is gone
-const wait=setInterval(()=>{if($('enter'))return;clearInterval(wait);fx();
-const bar=document.createElement('div');bar.id='daybar';bar.setAttribute('role','status');const t=document.createElement('span');t.textContent=K.ic+' '+K.tt()+' '+K.em[1];const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','close');x.textContent='✕';bar.append(t,x);document.body.append(bar);
-const out=()=>{bar.classList.add('out');setTimeout(()=>bar.remove(),600)};x.onclick=out;setTimeout(out,9000);
-if(K.party){const k='day-'+key+'-'+Y+'-'+M+'-'+D;let seen=0;try{seen=localStorage.getItem(k);localStorage.setItem(k,'1')}catch(e){}if(!seen||new URLSearchParams(location.search).get('day'))setTimeout(()=>{try{window.party&&window.party(K.em)}catch(e){}},900)}
-},400);
 })();
 </script><script>
 // guestbook on the holygreed slide (firebase realtime database, public notes)
