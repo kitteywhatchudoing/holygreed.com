@@ -9,7 +9,10 @@ addEventListener('error',e=>{if(e.message)show(e.message+' @ line '+e.lineno+':'
 addEventListener('unhandledrejection',e=>show('promise: '+(e.reason&&(e.reason.stack||e.reason.message)||e.reason)+where()));
 addEventListener('DOMContentLoaded',()=>show('debug on'))}
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffd9e6">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="holygreed"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
 <title>envy ♡ oxytocin</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3ClinearGradient%20id%3D%27g%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270.0%27%20stop-color%3D%27%23ff8fab%27/%3E%3Cstop%20offset%3D%270.2%27%20stop-color%3D%27%23ffb86b%27/%3E%3Cstop%20offset%3D%270.4%27%20stop-color%3D%27%23ffe66d%27/%3E%3Cstop%20offset%3D%270.6%27%20stop-color%3D%27%238ee6a0%27/%3E%3Cstop%20offset%3D%270.8%27%20stop-color%3D%27%238ec5ff%27/%3E%3Cstop%20offset%3D%271.0%27%20stop-color%3D%27%23c9a0ff%27/%3E%3C/linearGradient%3E%3Cpath%20fill%3D%27url%28%23g%29%27%20d%3D%27M50%2090C-15%2050%208%205%2034%2012q11%203%2016%2015q5-12%2016-15C92%205%20115%2050%2050%2090z%27/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Share+Tech+Mono&family=Cherry+Bomb+One&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
@@ -805,6 +808,30 @@ html.fancycur button,html.fancycur button *,html.fancycur a,html.fancycur a *,ht
 #ville>h2{rotate:-5deg}
 /* bubbles that turn into hearts */
 .flo{position:absolute!important;left:0;top:0;width:100%;height:100%;pointer-events:none}#ville>.flo{z-index:-1!important}#aero>.flo{z-index:3!important}
+</style>
+<style>/* phone friendliness: bigger touch areas, no accidental zoom or text popups, notch safe, steadier frames */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,summary,canvas,.catpic,.yard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:3px solid #ff4f97;outline-offset:2px}
+:is(#archive,#pdx,#mix,#gaze,#finale,#deep,.lv) :focus-visible{outline-color:#ffd36e}
+/* hit areas grow without the look changing */
+#chip::after,#menu::after,#sound::after{content:'';position:absolute;inset:-6px -3px}
+#trailbtn{min-height:44px}
+#again,#wipe,#ask,.pdbtn,.rel,#fold,#wbtn,#wjoin{min-height:44px}
+#dial,input[type=range]{min-height:44px}
+#sw button::before{content:'';position:absolute;inset:-6px -2px}
+#slots19 button{position:relative}#slots19 button::before{content:"";position:absolute;inset:-5px}
+.secret{min-width:40px;min-height:40px}
+/* notch and rounded corners in landscape */
+#chip{left:calc(6px + env(safe-area-inset-left,0px))}
+#menu{right:calc(6px + env(safe-area-inset-right,0px))}
+#trailbtn{right:calc(10px + env(safe-area-inset-right,0px))}
+#mini{right:calc(8px + env(safe-area-inset-right,0px))}
+@media(max-height:480px) and (orientation:landscape){section{padding-top:5rem;padding-bottom:5rem}#trailbtn{bottom:calc(6px + env(safe-area-inset-bottom,0px))}}
+/* weak phones: drop the extra sparkle */
+html.lite .tw{display:none}html.lite .cute *,html.lite .csky *{animation:none!important}html.lite .rise b:nth-child(even){display:none}
+html.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -2465,6 +2492,27 @@ const go=()=>{if(!raf&&L.some(l=>l.on)){prev=performance.now();raf=requestAnimat
 for(const l of L){new IntersectionObserver(([e])=>{l.on=e.isIntersecting;if(l.on){size();go()}},{rootMargin:'100px 0px'}).observe(l.el);
 l.el.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const x=e.clientX,y=e.clientY-V.getBoundingClientRect().top;let m=null,md=1e9;for(const b of P){const q=Math.hypot(b.x+Math.sin(b.p*1.1)*10-x,b.y-y);if(q<b.r+16&&q<md){m=b;md=q}}if(!m)return;pops.push({x:m.x+Math.sin(m.p*1.1)*10,y:m.y,r:m.r,t:performance.now()});try{ASMR.pop(l.el)}catch(_){}try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}fresh(m,L[0].h+L[1].h+40)})}
 document.addEventListener('visibilitychange',go);if(window.ResizeObserver){const o=new ResizeObserver(size);o.observe(V);o.observe(A)}else addEventListener('resize',size);size()})();
+</script>
+<script>
+// phone friendliness
+(()=>{const D=document,$=(q,r=D)=>[...r.querySelectorAll(q)];
+// screen readers: name each slide, hide canvases that are just decoration
+$('section').forEach(x=>{if(!x.getAttribute('aria-label')){const h=x.querySelector('h1,h2');x.setAttribute('aria-label',((h&&h.textContent)||x.id).replace(/\s+/g,' ').trim())}});
+$('canvas:not([aria-label]):not([aria-hidden])').forEach(c=>c.setAttribute('aria-hidden','true'));
+// ios: let sounds play even when the silent switch is on
+const loud=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}};D.addEventListener('pointerdown',loud,{once:true,capture:true});
+// sleep the audio while the page is hidden, wake it when you come back
+D.addEventListener('visibilitychange',()=>{try{if(typeof ac=='undefined'||!ac)return;if(D.hidden)ac.suspend();else if(typeof on!='undefined'&&on){loud();ac.resume()}}catch(e){}});
+// browser bar colour follows the slide
+const tc=D.querySelector('meta[name=theme-color]'),C={home:'#ffd9e6',more:'#fff5f8',love:'#ffd9e6',cats:'#ffd9e6',holy:'#ffd9e6',ville:'#c3b6ee',aero:'#0a84d6',pop:'#0a84d6',shoot:'#0a84d6',blocks:'#3a9fb0',archive:'#1d0b2e',pdx:'#1d0b2e',mix:'#1d0b2e',gaze:'#2a2733',finale:'#12081a',deep:'#02121a'};
+if(tc&&window.IntersectionObserver){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&C[e.target.id])tc.content=C[e.target.id]}),{rootMargin:'-45% 0px -45% 0px'});$('section').forEach(x=>io.observe(x))}
+// if frames keep dropping, switch on lite mode (fewer sparkles, no blur). it stays on for the visit
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let bad=0,run=false;const probe=()=>{if(D.hidden||D.documentElement.classList.contains('lite')||run)return;run=true;let n=0,t0=0,last=0,worst=0;const f=t=>{if(!t0)t0=last=t;n++;worst=Math.max(worst,t-last);last=t;if(t-t0<1200)requestAnimationFrame(f);else{run=false;const fps=n/((t-t0)/1000);bad=fps<26?bad+1:0;if(bad>=2)D.documentElement.classList.add('lite')}};requestAnimationFrame(f)};setInterval(probe,5000)}
+})();
+</script>
+<script>
+// no pinch zoom (iphone safari ignores the viewport rule, so block its pinch gesture too)
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 </script>
 </body>
 </html>
