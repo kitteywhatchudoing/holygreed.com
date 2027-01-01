@@ -13,21 +13,21 @@ addEventListener('DOMContentLoaded',()=>show('debug on'))}
 <meta name="theme-color" content="#ffd9e6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="holygreed">
-<meta name="description" content="holygreed, a little cutecore corner of the internet">
+<meta name="description" content="holygreed for oxy by envy">
 <meta property="og:title" content="holygreed">
-<meta property="og:description" content="holygreed, a little cutecore corner of the internet">
+<meta property="og:description" content="holygreed for oxy by envy">
 <meta property="og:url" content="https://holygreed.com/">
 <link rel="canonical" href="https://holygreed.com/">
-<meta property="og:image" content="https://cdn.jsdelivr.net/gh/kitteywhatchudoing/holygreed.com@main/og.png">
-<meta property="og:image:secure_url" content="https://cdn.jsdelivr.net/gh/kitteywhatchudoing/holygreed.com@main/og.png">
+<meta property="og:image" content="https://holygreed.com/share.png">
+<meta property="og:image:secure_url" content="https://holygreed.com/share.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="holygreed">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="holygreed">
-<meta name="twitter:description" content="holygreed, a little cutecore corner of the internet">
-<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/kitteywhatchudoing/holygreed.com@main/og.png">
+<meta name="twitter:description" content="holygreed for oxy by envy">
+<meta name="twitter:image" content="https://holygreed.com/share.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="holygreed"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2166,11 +2166,15 @@ cv.addEventListener('pointerdown',e=>{finger={x:e.clientX,y:e.clientY};cv.setPoi
 $('gclose').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key=='Escape'&&run)close()});addEventListener('resize',()=>{if(run)size()})})();
 </script>
 <script>
-(()=>{const C={home:'#ffd9e6',more:'#ffd9e6',love:'#ffd9e6',holy:'#ffd9e6',ville:'#c3b6ee',aero:'#0a84d6',pop:'#0a84d6',shoot:'#0a84d6',blocks:'#0a84d6',archive:'#1d0b2e',pdx:'#1d0b2e',mix:'#1d0b2e',gaze:'#1b1922',finale:'#1d0b2e',deep:'#010a10'};
+(()=>{const C={home:'#ffd9e6',more:'#ffd9e6',love:'#ffd9e6',cats:'#ffd9e6',holy:'#ffd9e6',ville:'#ffd9e6',aero:'#0a84d6',pop:'#0a84d6',shoot:'#0a84d6',blocks:'#0a84d6',archive:'#0b0712',pdx:'#0b0712',mix:'#0b0712',gaze:'#15131b',finale:'#12081a',deep:'#010a10'};
+// slides with a colour that slides as u scroll: [where, colour]
+const G={cats:[[0,'#ffd9e6'],[.14,'#ffe6f1'],[.38,'#f3e4ff'],[.64,'#ffe9f3'],[1,'#ffe9f3']],ville:[[0,'#ffd9e6'],[.3,'#f3cdee'],[.52,'#c3b6ee'],[.76,'#79b4e6'],[1,'#79b4e6']]};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>'#'+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
+const grad=(id,f)=>{const g=G[id],k=Math.max(0,Math.min(1,f));for(let i=1;i<g.length;i++)if(k<=g[i][0])return mix(g[i-1][1],g[i][1],(k-g[i-1][0])/((g[i][0]-g[i-1][0])||1));return g[g.length-1][1]};
 let m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}
 const els=Object.keys(C).map(i=>document.getElementById(i)).filter(Boolean);let last='',wait=false;
-const paint=()=>{wait=false;const mid=innerHeight/2,el=els.find(e=>{const r=e.getBoundingClientRect();return r.top<=mid&&r.bottom>mid});let c=el?C[el.id]:last||C.home;
-if(scrollY<innerHeight*.5)c=C.home;if(scrollY+innerHeight>document.documentElement.scrollHeight-innerHeight*.5)c=C.deep;
+const paint=()=>{wait=false;const mid=6,el=els.find(e=>{const r=e.getBoundingClientRect();return r.top<=mid&&r.bottom>mid});let c=el?C[el.id]:last||C.home;if(el&&G[el.id]){const r=el.getBoundingClientRect();c=grad(el.id,(6-r.top)/Math.max(1,r.height))}
+if(scrollY<6)c=C.home;if(scrollY+innerHeight>document.documentElement.scrollHeight-innerHeight*.25)c=C.deep;
 if(c!==last){last=c;document.documentElement.style.backgroundColor=c;document.body.style.backgroundColor=c;m.content=c}};
 addEventListener('scroll',()=>{if(!wait){wait=true;requestAnimationFrame(paint)}},{passive:true});addEventListener('resize',paint);paint()})();
 </script>
@@ -2739,9 +2743,6 @@ $('canvas:not([aria-label]):not([aria-hidden])').forEach(c=>c.setAttribute('aria
 const loud=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}};D.addEventListener('pointerdown',loud,{once:true,capture:true});
 // sleep the audio while the page is hidden, wake it when you come back
 D.addEventListener('visibilitychange',()=>{try{if(typeof ac=='undefined'||!ac)return;if(D.hidden)ac.suspend();else if(typeof on!='undefined'&&on){loud();ac.resume()}}catch(e){}});
-// browser bar colour follows the slide
-const tc=D.querySelector('meta[name=theme-color]'),C={home:'#ffd9e6',more:'#fff5f8',love:'#ffd9e6',cats:'#ffd9e6',holy:'#ffd9e6',ville:'#c3b6ee',aero:'#0a84d6',pop:'#0a84d6',shoot:'#0a84d6',blocks:'#3a9fb0',archive:'#1d0b2e',pdx:'#1d0b2e',mix:'#1d0b2e',gaze:'#2a2733',finale:'#12081a',deep:'#02121a'};
-if(tc&&window.IntersectionObserver){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&C[e.target.id])tc.content=C[e.target.id]}),{rootMargin:'-45% 0px -45% 0px'});$('section').forEach(x=>io.observe(x))}
 // if frames keep dropping, switch on lite mode (fewer sparkles, no blur). it stays on for the visit
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let bad=0,run=false;const probe=()=>{if(D.hidden||D.documentElement.classList.contains('lite')||run)return;run=true;let n=0,t0=0,last=0,worst=0;const f=t=>{if(!t0)t0=last=t;n++;worst=Math.max(worst,t-last);last=t;if(t-t0<1200)requestAnimationFrame(f);else{run=false;const fps=n/((t-t0)/1000);bad=fps<26?bad+1:0;if(bad>=2)D.documentElement.classList.add('lite')}};requestAnimationFrame(f)};setInterval(probe,5000)}
 })();
